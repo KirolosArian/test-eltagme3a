@@ -8,8 +8,8 @@
     "node": ">=20"
   },
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js",
+    "start": "node scripts/local-server.mjs",
+    "dev": "node scripts/local-server.mjs",
     "test": "node --test tests/storage.test.mjs"
   }
 }
