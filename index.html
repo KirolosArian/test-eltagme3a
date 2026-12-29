@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقارنة أسعار تجميعة الكمبيوتر</title>
+<style>
+  :root{
+    --bg:#f3f5f9; --card:#ffffff; --text:#1f2937; --muted:#6b7280; --border:#e5e7eb;
+    --primary:#2563eb; --primary-dark:#1d4ed8; --danger:#dc2626; --danger-bg:#fef2f2;
+    --green:#16a34a; --green-bg:#dcfce7; --green-border:#22c55e;
+    --gold:#b45309; --gold-bg:#fefce8; --gold-border:#eab308;
+    --new-bg:#dbeafe; --new-text:#1e40af; --used-bg:#fef3c7; --used-text:#92400e;
+    --radius:12px; --shadow:0 1px 3px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Tahoma,"Cairo",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:15px}
+  header{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:18px 16px;text-align:center}
+  header h1{margin:0 0 4px;font-size:1.55rem}
+  header p{margin:0;opacity:.88;font-size:.92rem}
+  main{max-width:1480px;margin:0 auto;padding:18px 20px}
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:18px}
+  .card h2{margin:0 0 14px;font-size:1.22rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .top-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .top-bar h2{margin:0}
+  details#formDetails summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:1.15rem;font-weight:700;user-select:none}
+  details#formDetails summary::-webkit-details-marker{display:none}
+  details#formDetails summary .sum-hint{font-size:.86rem;font-weight:600;color:var(--primary);background:#eff6ff;border:1px solid #bfdbfe;padding:6px 14px;border-radius:8px}
+  details#formDetails[open] summary{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+  details#formDetails[open] summary .sum-hint{background:#eef2f7;border-color:var(--border);color:var(--text)}
+  .muted{color:var(--muted);font-size:.88rem}
+  label.f{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
+  input[type=text],input[type=number],select,textarea{
+    width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:8px;font:inherit;background:#fff;color:var(--text);
+  }
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+  textarea{resize:vertical;min-height:58px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .req{color:var(--danger)}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;transition:.15s}
+  .btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-dark)}
+  .btn-light{background:#eef2f7;color:var(--text)}.btn-light:hover{background:#e2e8f0}
+  .btn-danger{background:var(--danger-bg);color:var(--danger)}.btn-danger:hover{background:#fee2e2}
+  .btn-sm{padding:4px 10px;font-size:.8rem}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .sync-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+  .sync-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:.83rem;font-weight:600;background:#eef2f7;color:var(--text);border:1px solid var(--border)}
+  .sync-pill.ok{background:var(--green-bg);color:#15803d;border-color:#86efac}
+  .sync-pill.warn{background:#fefce8;color:#92400e;border-color:#fde047}
+  .sync-pill.err{background:var(--danger-bg);color:var(--danger);border-color:#fca5a5}
+  .edit-banner{background:#fff7ed;border:1px solid #fdba74;color:#9a3412;padding:8px 12px;border-radius:8px;margin-bottom:12px;display:none}
+  .edit-banner.show{display:block}
+
+  .parts-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+  .part-block{border:1px solid var(--border);border-radius:10px;padding:12px;background:#fafbfd;transition:.15s}
+  .part-block.on{border-color:#93c5fd;background:#f8fbff}
+  .part-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .part-head .pname{font-weight:700}
+  .seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#fff}
+  .seg label{cursor:pointer;padding:5px 12px;font-size:.85rem;user-select:none}
+  .seg input{display:none}
+  .seg input:checked + span{color:#fff}
+  .seg label:has(input[value="1"]:checked){background:var(--green)}
+  .seg label:has(input[value="0"]:checked){background:#9ca3af}
+  .seg label:has(input:checked){color:#fff}
+  .part-fields{display:none;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .part-block.on .part-fields{display:grid}
+  .na-notes{margin-top:10px}
+  .part-block.on .na-notes{display:none}
+  .part-fields .full{grid-column:1/-1}
+
+  /* Comparison table */
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #cbd5e1;border-radius:12px;background:#fff}
+  table.cmp{border-collapse:separate;border-spacing:0;width:100%}
+  table.cmp th,table.cmp td{border-bottom:1px solid var(--border);border-left:1px solid var(--border);padding:12px 13px;vertical-align:top;text-align:right;background:#fff}
+  table.cmp th:last-child,table.cmp td:last-child{border-left:none}
+  table.cmp thead th{background:#f1f5f9;border-bottom:2px solid #cbd5e1;padding:13px}
+  table.cmp .sticky{position:sticky;right:0;z-index:3;background:#f8fafc;font-weight:700;width:148px;min-width:138px;max-width:165px;box-shadow:-2px 0 6px rgba(15,23,42,.06);vertical-align:middle}
+  table.cmp thead .sticky{z-index:4;background:#e2e8f0}
+  table.cmp td.cell{min-width:190px;height:1px}
+  .cell-in{display:flex;flex-direction:column;gap:6px;height:100%}
+  .cell-foot{margin-top:auto;padding-top:6px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  .store-h .sname{font-size:1rem;font-weight:800;line-height:1.35}
+  .store-h .sloc{font-size:.79rem;color:var(--muted);font-weight:500;margin-top:3px}
+  .store-h .sbtns{display:flex;gap:6px;margin-top:9px}
+  .price-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+  .price{font-size:1.12rem;font-weight:800;direction:rtl;white-space:nowrap}
+  .model{font-size:.86rem;font-weight:600;color:#111827;line-height:1.45;word-break:break-word}
+  .meta{font-size:.8rem;color:var(--muted)}
+  .notes{font-size:.78rem;line-height:1.5;color:#475569;background:rgba(248,250,252,.9);border-right:3px solid #cbd5e1;padding:5px 8px;border-radius:6px;word-break:break-word;white-space:pre-wrap}
+  .plink{display:inline-flex;align-items:center;gap:4px;font-size:.79rem;font-weight:700;color:var(--primary);text-decoration:none;background:#eff6ff;border:1px solid #bfdbfe;padding:3px 10px;border-radius:999px}
+  .plink:hover{background:#dbeafe}
+  .badge{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;line-height:1.5}
+  .b-new{background:var(--new-bg);color:var(--new-text)}
+  .b-used{background:var(--used-bg);color:var(--used-text)}
+  .b-best{background:var(--green);color:#fff}
+  .b-best-q{background:var(--gold);color:#fff}
+  .b-both{background:linear-gradient(135deg,#15803d,#b45309);color:#fff}
+  td.cheapest{background:var(--green-bg)!important;box-shadow:inset 0 0 0 2px var(--green-border)}
+  td.cheapest .price{color:var(--green)}
+  td.best-q{background:var(--gold-bg)!important;box-shadow:inset 0 0 0 2px var(--gold-border)}
+  td.best-q .price{color:var(--gold)}
+  td.cheapest.best-q{background:var(--green-bg)!important;box-shadow:inset 0 0 0 2px var(--green-border), inset 0 0 0 4px rgba(234,179,8,.35)}
+  td.cheapest.best-q .price{color:var(--green)}
+  .stars{font-size:.78rem;color:#92400e;font-weight:700;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .pin-btn{border:1px dashed #cbd5e1;background:#fff;color:#475569;border-radius:7px;padding:4px 10px;font:inherit;font-size:.76rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+  .pin-btn:hover{border-color:var(--gold-border);background:var(--gold-bg);color:var(--gold)}
+  .pin-btn.pinned{border-style:solid;border-color:var(--gold-border);background:#fef3c7;color:#92400e}
+  .mode-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .mode-tabs{display:inline-flex;background:#eef2f7;padding:4px;border-radius:10px;gap:4px;flex-wrap:wrap}
+  .mode-tab{border:none;background:transparent;padding:7px 14px;border-radius:8px;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;color:var(--muted)}
+  .mode-tab.active{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+  .diff-tag{display:inline-block;font-size:.74rem;font-weight:700;padding:1px 7px;border-radius:999px;background:#fef3c7;color:#92400e;margin-top:4px}
+  .diff-tag.same{background:var(--green-bg);color:var(--green)}
+  td.na{color:#94a3b8;font-size:.88rem;text-align:center;vertical-align:middle;background:#f8fafc}
+  tfoot tr:first-child th,tfoot tr:first-child td{border-top:2px solid #cbd5e1}
+  tfoot td,tfoot th{background:#f8fafc!important;font-weight:700;padding:11px 13px;vertical-align:middle}
+  tfoot tr.net td{font-size:1.05rem}
+  tfoot tr:last-child th,tfoot tr:last-child td{border-bottom:none}
+  tfoot td.best-total{background:var(--green-bg)!important;color:var(--green);box-shadow:inset 0 0 0 2px var(--green-border)}
+  .disc{color:var(--danger)}
+  .empty{text-align:center;color:var(--muted);padding:30px 10px}
+
+  /* Mixed build */
+  .mix-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #cbd5e1;border-radius:12px;background:#fff}
+  table.mix{width:100%;border-collapse:collapse;min-width:860px}
+  table.mix th,table.mix td{padding:12px 14px;border-bottom:1px solid var(--border);text-align:right;vertical-align:middle}
+  table.mix tbody tr:nth-child(even) td{background:#fafbfd}
+  table.mix tbody tr:last-child td{border-bottom:none}
+  table.mix th{background:#f1f5f9;font-size:.88rem;font-weight:700;border-bottom:2px solid #cbd5e1;white-space:nowrap}
+  table.mix th:nth-child(1){width:16%}
+  table.mix th:nth-child(2){width:29%}
+  table.mix th:nth-child(3){width:11%}
+  table.mix th:nth-child(4){width:13%}
+  table.mix th:nth-child(5){width:17%}
+  table.mix th:nth-child(6){width:14%}
+  table.mix td.p{font-weight:800;white-space:nowrap;color:var(--green);font-size:1rem}
+  .mix-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:16px}
+  .stat{border-radius:12px;padding:15px 17px;background:#f8fafc;border:1px solid var(--border);display:flex;flex-direction:column;justify-content:center;gap:4px}
+  .stat .lbl{font-size:.85rem;color:var(--muted);line-height:1.4}
+  .stat .val{font-size:1.35rem;font-weight:800;line-height:1.2}
+  .stat.good{background:var(--green-bg);border-color:#86efac}.stat.good .val{color:var(--green)}
+  .stat.bad{background:var(--danger-bg);border-color:#fca5a5}.stat.bad .val{color:var(--danger)}
+
+  #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:#111827;color:#fff;padding:10px 18px;border-radius:8px;transition:.3s;z-index:99;max-width:90vw;text-align:center}
+  #toast.show{transform:translateX(-50%) translateY(0)}
+  #toast.err{background:var(--danger)}
+
+  @media (max-width:860px){.parts-list{grid-template-columns:1fr}}
+  @media (max-width:600px){
+    main{padding:10px}.card{padding:14px}
+    .grid3{grid-template-columns:1fr}
+    .part-fields{grid-template-columns:1fr}
+    header h1{font-size:1.3rem}
+    table.cmp td.cell{min-width:195px}
+    table.cmp .sticky{width:110px;min-width:105px;max-width:115px;font-size:.84rem;padding:10px 8px}
+    table.mix{min-width:740px}
+    table.mix th,table.mix td{padding:10px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>🖥️ مقارنة أسعار تجميعة الكمبيوتر</h1>
+  <p>قارن أسعار القطع بين المحلات — حفظ تلقائي دائم في السيرفر والمتصفح</p>
+</header>
+
+<main>
+  <!-- Data management -->
+  <section class="card">
+    <div class="top-bar">
+      <h2>💾 إدارة البيانات</h2>
+      <div class="actions" style="margin-top:0">
+        <button class="btn btn-light" id="syncBtn" type="button">🔄 مزامنة مع السيرفر</button>
+        <button class="btn btn-light" id="exportBtn" type="button">⬇️ تصدير JSON</button>
+        <button class="btn btn-light" id="importBtn" type="button">⬆️ استيراد JSON</button>
+        <button class="btn btn-light" id="restoreBtn" type="button">🔄 استعادة المحلات المحفوظة</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+      </div>
+    </div>
+    <p class="muted" style="margin:10px 0 0">البيانات بتتحفظ تلقائياً في السيرفر (عند الربط بـ Upstash أو GitHub على Vercel أو محلياً في <code>all-stores.json</code>) وكمان في المتصفح (<code>localStorage</code> + <code>IndexedDB</code>) عشان متضيعش غير لو حذفتها بنفسك حتى لو رسترت الموقع.</p>
+    <div class="sync-row">
+      <span class="sync-pill" id="syncStatus">⏳ جاري التحقق من حالة الحفظ...</span>
+      <span class="muted" id="syncMeta"></span>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <section class="card" id="formCard">
+    <details id="formDetails">
+      <summary><span id="formTitle">➕ إضافة محل جديد</span><span class="sum-hint" id="formHint">فتح / إغلاق الفورم</span></summary>
+      <div class="edit-banner" id="editBanner"></div>
+      <form id="storeForm" novalidate>
+        <div class="grid3">
+          <div>
+            <label class="f" for="sName">اسم المحل <span class="req">*</span></label>
+            <input type="text" id="sName" placeholder="مثال: محل النور">
+          </div>
+          <div>
+            <label class="f" for="sLoc">رقم أو مكان المحل</label>
+            <input type="text" id="sLoc" placeholder="اختياري">
+          </div>
+          <div>
+            <label class="f" for="sDisc">خصم إضافي على الباكدج (ج.م)</label>
+            <input type="number" id="sDisc" min="0" step="1" placeholder="0">
+          </div>
+        </div>
+        <div class="parts-list" id="partsList"></div>
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="submitBtn">💾 حفظ المحل</button>
+          <button type="button" class="btn btn-light" id="cancelBtn" style="display:none">إلغاء التعديل</button>
+          <button type="button" class="btn btn-light" id="clearBtn">مسح الفورم</button>
+        </div>
+      </form>
+    </details>
+  </section>
+
+  <!-- Comparison -->
+  <section class="card">
+    <h2>📊 جدول المقارنة</h2>
+    <div id="compareArea"></div>
+  </section>
+
+  <!-- Mixed build -->
+  <section class="card">
+    <h2>🏆 أفضل تجميعة مختلطة (الأرخص والأفضل)</h2>
+    <div id="mixArea"></div>
+  </section>
+</main>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+  const STORAGE_KEY = 'pcPriceCompare_v1';
+  const PARTS = [
+    {key:'gpu',  name:'كارت الشاشة (GPU)'},
+    {key:'cpu',  name:'المعالج (CPU)'},
+    {key:'ram',  name:'الرامات (RAM)'},
+    {key:'mb',   name:'اللوحة الأم (Motherboard)'},
+    {key:'psu',  name:'الباور (PSU)'},
+    {key:'ssd',  name:'الهارد (SSD)'},
+    {key:'case', name:'الكيسة (Case)'},
+    {key:'aio',  name:'المبرد المائي (AIO Cooler)'},
+    {key:'fans', name:'المراوح (Fans)'}
+  ];
+
+  const SEED = [{"id":"seed-bustan","name":"المحل الأول (مول البستان)","location":"مول البستان","discount":4500,"parts":{"gpu":{"available":true,"price":75000,"model":"NVIDIA GeForce RTX 3090 24GB Founders Edition (FE)","condition":"used","warranty":"3 شهور استرجاع أو استبدال (محل)","notes":"بالبوكس - كسر زيرو. غير مؤكد وجود أدابتر 12-pin الأصلي وجسر NVLink (في عرضه الأصلي كارتين بـ 150000 ج.م)","link":"","rating":0},"cpu":{"available":true,"price":25000,"model":"AMD Ryzen 9 5950X (AM4)","condition":"new","warranty":"سنة","notes":"غير مؤكد Box أم Tray وضمان وكيل أم محل","link":"","rating":0},"ram":{"available":true,"price":33500,"model":"64GB (2x32GB) DDR4 3200MHz","condition":"new","warranty":"غير محدد","notes":"الماركة والتوقيت (CL16 أم CL22) غير مؤكدين — المطلوب CL16 بمشتت مثل Kingston FURY Beast KF432C16BB2AK2/64 أو 3600 CL18","link":"","rating":3},"mb":{"available":true,"price":11000,"model":"Gigabyte X570 AORUS PRO WIFI (AM4, ATX, x8/x8)","condition":"used","warranty":"3 شهور استرجاع أو استبدال (محل)","notes":"غير مؤكد رقم Rev. ووجود أنتنة Wi-Fi ومشتتات/مسامير M.2 وحالة مروحة الشيبست","link":"","rating":0},"psu":{"available":true,"price":10000,"model":"ASUS TUF-GAMING-1200G (1200W 80+ Gold, ATX 3.0 - النسخة العادية مش EVO)","condition":"new","warranty":"غير محدد","notes":"جديد بعلبته. فيه 2x 16-pin + 3x 8-pin (كابل 16-to-2x8 + كابل 1-to-1) ووضع 0dB؛ مناسب لكارت 3090 FE واحد، ولو كارتين بالأدابتر الأصلي هيحتاج حل لمخرج الـ 8-pin الرابع","link":"","rating":0},"ssd":{"available":true,"price":7800,"model":"Lexar NQ780 1TB NVMe M.2 Gen4","condition":"new","warranty":"غير محدد","notes":"عمر افتراضي رسمي 600 TBW وضمان الشركة 5 سنين (QLC بدون DRAM)","link":"","rating":0},"case":{"available":true,"price":8700,"model":"Antec Full Tower ARGB","condition":"new","warranty":"غير محدد","notes":"الموديل الدقيق والمراوح المدمجة غير محددين","link":"","rating":0},"aio":{"available":true,"price":5000,"model":"Liquid Cooler 360mm","condition":"new","warranty":"غير محدد","notes":"الماركة والموديل الدقيق غير محددين","link":"","rating":0},"fans":{"available":true,"price":2500,"model":"2x Kit RGB Fans (6 Fans)","condition":"new","warranty":"غير محدد","notes":"الماركة والموديل وهل ARGB + PWM بكنترولر غير محددين","link":"","rating":0}}},{"id":"sigma-computer","name":"Sigma Computer (سيجما)","location":"sigma-computer.com — 26-12-2026","discount":0,"parts":{"gpu":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"cpu":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"ram":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"mb":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"psu":{"available":true,"price":8888,"model":"بديل: FSP Hydro PTM PRO 1200W 80+ Platinum ATX 3.0 (HPT2-1200M Gen5)","condition":"new","warranty":"سنة (سيجما) — 5 سنين من الشركة","notes":"أعلى كفاءة (Platinum) وفيه 1x 12VHPWR + 6x PCIe 8-pin (بيحل مشكلة الكارتين) وأرخص من البستان","link":"https://www.sigma-computer.com/en/item?id=fsp-power-supply-hydro-ptm-pro-atx30pcie50-1200w-pci-e-gen-5-80-plus-platinum-full-modular-hpt2-1200m-gen5-7youbobmskwb","rating":5},"ssd":{"available":true,"price":7650,"model":"Lexar NQ780 1TB NVMe M.2 Gen4","condition":"new","warranty":"3 سنين (ضمان سيجما)","notes":"نفس الموديل بالظبط — ميزة الضمان المحلي المباشر 3 سنين","link":"https://www.sigma-computer.com/en/item?id=lexar-nq780-1tb-pcie-gen4-nvme-m2-2280-ssd-high-speed-internal-ssd-for-ps5-gamers-creators-wbw1o8esamal","rating":5},"case":{"available":true,"price":6999,"model":"Antec C8 ARGB Full Tower E-ATX","condition":"new","warranty":"سنة","notes":"Full Tower ARGB من Antec، فيه مراوح 2x 160mm + 1x 140mm ARGB PWM","link":"https://www.sigma-computer.com/en/item?id=antec-c8-argb-2x-tqr-160mm-1x-tq-140mm-argb-pwm-fans-included-full-tower-e-atx-pc-case-mufcpaam8pre","rating":5},"aio":{"available":true,"price":3049,"model":"Thermalright Aqua Elite 360 V3 ARGB (Black)","condition":"new","warranty":"3 سنين","notes":"360mm متوافق مع AM4 + 3 مراوح PWM + ضمان 3 سنين","link":"https://www.sigma-computer.com/en/item?id=thermalright-aqua-elite-360-black-v3-argb-liquid-cpu-cooler-high-performance-360mm-aio-with-3-tl-c12b-s-v2-pwm-fans-intel-lga1700-amd-am4-am5-compatible-6khpr7apmilt","rating":5},"fans":{"available":true,"price":2098,"model":"2x Ocypus Gamma F12 UNI Black ARGB 3-in-1 (6 مراوح)","condition":"new","warranty":"سنة","notes":"1,049 للكيت — 120mm ARGB + 4-Pin PWM","link":"https://www.sigma-computer.com/en/item?id=ocypus-gamma-f12-uni-black-argb-3-in-1-v81ty0quhxoi","rating":0}}},{"id":"amazon-eg","name":"Amazon Egypt (أمازون مصر)","location":"amazon.eg — 26-12-2026","discount":0,"parts":{"gpu":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"cpu":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"ram":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"mb":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"psu":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"ssd":{"available":true,"price":7225,"model":"Lexar NQ780 1TB PCIe Gen4 NVMe M.2","condition":"new","warranty":"إرجاع 15 يوم (أمازون) + ضمان الشركة 5 سنين","notes":"نفس الموديل بالظبط — أرخص سعر بضمان وإرجاع واضح (البائع FLASH-TECH)","link":"https://www.amazon.eg/dp/B0F25F243C?language=en_AE","rating":5},"case":{"available":true,"price":6103,"model":"بديل: Cougar MX600 RGB Full Tower Black (4x ARGB Fans)","condition":"new","warranty":"إرجاع 15 يوم (أمازون)","notes":"أرخص كيسة Full Tower بتبريد ممتاز + 4 مراوح ARGB مدمجة (باقي 1 فقط — البائع I-Technology)","link":"https://www.amazon.eg/dp/B0CNBP9NFC?language=en_AE","rating":5},"aio":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"fans":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0}}},{"id":"elbadr-group","name":"ELBADR GROUP (البدر جروب)","location":"elbadrgroupeg.store — 26-12-2026","discount":0,"parts":{"gpu":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"cpu":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"ram":{"available":true,"price":27000,"model":"Kingston FURY Beast RGB 64GB (2x32GB) DDR4 3200MHz CL16 (KF432C16BB2AK2/64)","condition":"new","warranty":"ضمان عيوب الصناعة (البدر جروب)","notes":"نفس الموديل المطلوب بالظبط وكيت موحد (2x32GB) أصلي — أرخص بـ 6,500 من البستان!","link":"https://elbadrgroupeg.store/kingston-fury-beast-rgb-64gb-(2x32gb)-ddr4-3200","rating":5},"mb":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"psu":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"ssd":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"case":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"aio":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"fans":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0}}},{"id":"pc-tech","name":"PC TECH (بي سي تك)","location":"مول البستان الدور 10 / فيسبوك (19-12-2026)","discount":0,"parts":{"gpu":{"available":true,"price":74999,"model":"NVIDIA GeForce RTX 3090 24GB Founders Edition (FE)","condition":"used","warranty":"ضمان محل (تواصل: 01090337056 / 01099986391)","notes":"منشور فيسبوك يوم 19 ديسمبر 2026 (من 6 أيام) — متاح تقسيط ValU وأمان وبنوك","link":"https://www.facebook.com/pctechegypt/posts/pfbid0QTtSk446fTfnrL59Fx6eDpZ3kTGHBwWRyUUpBW9oCqVhmjNufAi9iYdSNqRDCfgRl","rating":0},"cpu":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"ram":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"mb":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"psu":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"ssd":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"case":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"aio":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0},"fans":{"available":false,"price":null,"model":"","condition":"new","warranty":"","notes":"","link":"","rating":0}}}];
+
+  // ---------- helpers ----------
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const money = n => Number(n || 0).toLocaleString('en-US', {maximumFractionDigits:2}) + ' ج.م';
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+  const clone = o => JSON.parse(JSON.stringify(o));
+  let toastTimer;
+  function toast(msg, isErr){
+    const t = $('toast'); t.textContent = msg; t.className = 'show' + (isErr ? ' err' : '');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.className = '', 2800);
+  }
+
+  function safeUrl(u){
+    u = String(u ?? '').trim();
+    if (!u) return '';
+    if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+    try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; }
+  }
+  const linkHtml = (u, label) => u ? `<a class="plink" href="${esc(u)}" target="_blank" rel="noopener noreferrer">🔗 ${label || 'فتح صفحة المنتج'}</a>` : '';
+  function normalizePart(p){
+    p = p || {};
+    const price = Number(p.price);
+    const available = !!p.available && isFinite(price) && price >= 0 && p.price !== '' && p.price !== null;
+    return {
+      available,
+      price: available ? price : null,
+      model: String(p.model ?? ''),
+      condition: p.condition === 'used' ? 'used' : 'new',
+      warranty: String(p.warranty ?? ''),
+      notes: String(p.notes ?? ''),
+      link: safeUrl(p.link),
+      rating: [1,2,3,4,5].includes(Number(p.rating)) ? Number(p.rating) : 0
+    };
+  }
+  function normalizeStores(data){
+    const arr = Array.isArray(data) ? data : (data && Array.isArray(data.stores) ? data.stores : null);
+    if (!arr) throw new Error('صيغة الملف غير صحيحة');
+    return arr.filter(s => s && String(s.name ?? '').trim()).map(s => {
+      const parts = {};
+      PARTS.forEach(pt => parts[pt.key] = normalizePart(s.parts && s.parts[pt.key]));
+      const d = Number(s.discount);
+      return {
+        id: String(s.id || uid()),
+        name: String(s.name).trim(),
+        location: String(s.location ?? ''),
+        discount: isFinite(d) && d > 0 ? d : 0,
+        parts
+      };
+    });
+  }
+  function normalizeState(raw){
+    const list = normalizeStores(raw);
+    const validIds = new Set(list.map(s => s.id));
+    const bp = {};
+    if (raw && raw.bestPicks && typeof raw.bestPicks === 'object'){
+      PARTS.forEach(p => {
+        const sid = raw.bestPicks[p.key];
+        if (sid && validIds.has(sid)) bp[p.key] = sid;
+      });
+    }
+    const mode = raw && raw.mixMode === 'cheapest' ? 'cheapest' : 'best';
+    const del = Array.isArray(raw && raw.deletedSeeds) ? raw.deletedSeeds.map(String) : [];
+    return {stores: list, bestPicks: bp, mixMode: mode, deletedSeeds: del};
+  }
+
+  // ---------- storage (localStorage + IndexedDB + /api/state) ----------
+  const PENDING_KEY = 'pcPriceCompare_pending_v1';
+  const CLOUD_SYNCED_KEY = 'pcPriceCompare_cloudSynced_v1';
+  const IDB_NAME = 'pcPriceCompareDB';
+  const IDB_STORE = 'state';
+  const isHttp = /^https?:$/i.test(location.protocol);
+  let stores, bestPicks = {}, mixMode = 'best', deletedSeeds = [], updatedAt = '';
+  let serverInfo = {backend: isHttp ? 'checking' : 'offline', persistent: false};
+  let saveQueue = Promise.resolve();
+  const SEED_IDS = new Set(SEED.map(s => s.id));
+
+  function openIdb(){
+    return new Promise((resolve, reject) => {
+      if (!('indexedDB' in window)) return reject(new Error('no idb'));
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+  async function readIdb(){
+    try{
+      const db = await openIdb();
+      return await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }catch{ return null; }
+  }
+  async function writeIdb(payload){
+    try{
+      const db = await openIdb();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(payload, STORAGE_KEY);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }catch{}
+  }
+
+  function buildPayload(){
+    return {
+      version: 2,
+      updatedAt: updatedAt || new Date().toISOString(),
+      stores,
+      bestPicks,
+      mixMode,
+      deletedSeeds
+    };
+  }
+  function hasPendingSync(){
+    try{ return localStorage.getItem(PENDING_KEY) === '1'; }catch{ return false; }
+  }
+  function setPendingSync(flag){
+    try{
+      if (flag) localStorage.setItem(PENDING_KEY, '1');
+      else localStorage.removeItem(PENDING_KEY);
+    }catch{}
+  }
+  function updateSyncUi(kind, text, metaText){
+    const el = $('syncStatus');
+    const meta = $('syncMeta');
+    if (!el) return;
+    el.className = 'sync-pill' + (kind ? ' ' + kind : '');
+    el.textContent = text;
+    if (meta) meta.textContent = metaText || '';
+  }
+  function backendLabel(backend){
+    if (backend === 'upstash') return 'Upstash Redis / Vercel KV';
+    if (backend === 'github') return 'GitHub Repo';
+    if (backend === 'file') return 'ملف السيرفر (all-stores.json)';
+    if (backend === 'browser-only') return 'المتصفح فقط';
+    return backend || 'غير متصل';
+  }
+  function applyState(st){
+    stores = st.stores;
+    bestPicks = st.bestPicks;
+    mixMode = st.mixMode;
+    deletedSeeds = st.deletedSeeds;
+    updatedAt = st.updatedAt || new Date().toISOString();
+  }
+  function mergeSeedsIfNeeded(st){
+    const existing = new Set(st.stores.map(s => s.id));
+    const deleted = new Set(st.deletedSeeds);
+    SEED.forEach(s => {
+      if (!existing.has(s.id) && !deleted.has(s.id)){
+        st.stores.push(normalizeStores([clone(s)])[0]);
+      }
+    });
+    return st;
+  }
+  function loadLocal(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw === null) return {hasLocal:false, state: {stores: normalizeStores(clone(SEED)), bestPicks:{}, mixMode:'best', deletedSeeds:[], updatedAt:''}};
+      const parsed = JSON.parse(raw);
+      const st = mergeSeedsIfNeeded(normalizeState(parsed));
+      st.updatedAt = parsed && parsed.updatedAt ? String(parsed.updatedAt) : '';
+      return {hasLocal:true, state: st};
+    }catch(e){
+      console.warn(e);
+      return {hasLocal:false, state: {stores: normalizeStores(clone(SEED)), bestPicks:{}, mixMode:'best', deletedSeeds:[], updatedAt:''}};
+    }
+  }
+  function saveLocalOnly(){
+    const payload = buildPayload();
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); }
+    catch(e){ toast('تعذر الحفظ في المتصفح', true); }
+    writeIdb(payload);
+    return payload;
+  }
+  async function pushToServer(payload){
+    if (!isHttp) return {ok:false, offline:true};
+    const body = JSON.stringify(payload);
+    const resp = await fetch('/api/state', {
+      method: 'PUT',
+      headers: {'Content-Type': 'application/json'},
+      body,
+      keepalive: body.length < 60000
+    });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    return await resp.json();
+  }
+  function save(){
+    updatedAt = new Date().toISOString();
+    const payload = saveLocalOnly();
+    setPendingSync(true);
+    if (!isHttp){
+      updateSyncUi('warn', '📁 وضع ملف محلي — محفوظ في المتصفح فقط', `عدد المحلات: ${stores.length}`);
+      return;
+    }
+    updateSyncUi('', '⏳ جاري الحفظ...', '');
+    saveQueue = saveQueue.catch(() => {}).then(async () => {
+      try{
+        const res = await pushToServer(payload);
+        serverInfo = {backend: res.backend, persistent: !!res.persistent};
+        if (res.persistent){
+          setPendingSync(false);
+          try{ localStorage.setItem(CLOUD_SYNCED_KEY, '1'); }catch{}
+          updateSyncUi('ok', `🟢 محفوظ تلقائياً ودائماً (${backendLabel(res.backend)})`, `آخر حفظ: ${new Date().toLocaleTimeString('ar-EG')} • ${stores.length} محلات`);
+        } else {
+          updateSyncUi('warn', '🟡 محفوظ في المتصفح فقط — اربط Upstash Redis أو GITHUB_TOKEN في Vercel للحفظ الدائم بين الأجهزة والـ Restart', `عدد المحلات: ${stores.length}`);
+        }
+      }catch(err){
+        console.warn('Server save failed:', err);
+        updateSyncUi('err', '⚠️ محفوظ في المتصفح فقط — تعذر الحفظ على السيرفر (اضغط مزامنة للمحاولة)', `عدد المحلات: ${stores.length}`);
+        toast('تم الحفظ في المتصفح، لكن تعذر الحفظ على السيرفر', true);
+      }
+    });
+  }
+  async function syncWithServer(manual = false){
+    if (!isHttp){
+      updateSyncUi('warn', '📁 وضع ملف محلي — محفوظ في المتصفح فقط', `عدد المحلات: ${stores.length}`);
+      return;
+    }
+    try{
+      if (manual) updateSyncUi('', '⏳ جاري المزامنة مع السيرفر...', '');
+      const resp = await fetch('/api/state', {cache: 'no-store'});
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const data = await resp.json();
+      if (!data || !data.ok || !data.state) throw new Error('Invalid server response');
+      serverInfo = {backend: data.backend, persistent: !!data.persistent};
+
+      if (data.persistent){
+        const neverSyncedBefore = !localStorage.getItem(CLOUD_SYNCED_KEY);
+        const serverState = normalizeState(data.state);
+        serverState.updatedAt = data.state.updatedAt || '';
+
+        if (hasPendingSync()){
+          const pushed = await pushToServer(buildPayload());
+          if (pushed && pushed.persistent){
+            setPendingSync(false);
+            try{ localStorage.setItem(CLOUD_SYNCED_KEY, '1'); }catch{}
+            updateSyncUi('ok', `🟢 تم مزامنة بياناتك وحفظها دائماً (${backendLabel(pushed.backend)})`, `عدد المحلات: ${stores.length}`);
+            if (manual) toast('تم رفع التعديلات المحلية وحفظها ✅');
+            return;
+          }
+        }
+
+        if (neverSyncedBefore && boot.hasLocal){
+          const serverIds = new Set(serverState.stores.map(s => s.id));
+          const serverDeleted = new Set(serverState.deletedSeeds);
+          const extraLocal = stores.filter(s => !serverIds.has(s.id) && !serverDeleted.has(s.id));
+          if (extraLocal.length){
+            serverState.stores = [...serverState.stores, ...extraLocal];
+            serverState.updatedAt = new Date().toISOString();
+            applyState(serverState);
+            saveLocalOnly();
+            await pushToServer(buildPayload());
+          } else {
+            applyState(serverState);
+            saveLocalOnly();
+          }
+        } else {
+          applyState(serverState);
+          saveLocalOnly();
+        }
+        try{ localStorage.setItem(CLOUD_SYNCED_KEY, '1'); }catch{}
+        setPendingSync(false);
+        if (editingId && !stores.some(s => s.id === editingId)) resetForm();
+        else if (!editingId) $('formDetails').open = !(stores && stores.length);
+        renderAll();
+        updateSyncUi('ok', `🟢 الحفظ الدائم مفعّل (${backendLabel(data.backend)})`, `عدد المحلات: ${stores.length}`);
+        if (manual) toast('تم تحديث البيانات من السيرفر ✅');
+      } else {
+        if (!localStorage.getItem(STORAGE_KEY)){
+          const idbState = await readIdb();
+          const chosen = idbState ? mergeSeedsIfNeeded(normalizeState(idbState)) : normalizeState(data.state);
+          applyState(chosen);
+          saveLocalOnly();
+          renderAll();
+        }
+        updateSyncUi('warn', '🟡 محفوظ في المتصفح فقط — اربط Upstash Redis أو GITHUB_TOKEN في Vercel للحفظ الدائم بين الأجهزة والـ Restart', `عدد المحلات: ${stores.length}`);
+        if (manual) toast('الموقع شغال بحفظ المتصفح فقط — اربط قاعدة بيانات في Vercel للحفظ الدائم');
+      }
+    }catch(err){
+      console.warn('Sync error:', err);
+      updateSyncUi('err', '⚠️ تعذر الاتصال بالسيرفر — شغال بالنسخة المحفوظة في المتصفح', `عدد المحلات: ${stores.length}`);
+      if (manual) toast('تعذر الاتصال بالسيرفر', true);
+    }
+  }
+
+  // ---------- form ----------
+  let editingId = null;
+  function buildPartsForm(){
+    $('partsList').innerHTML = PARTS.map(p => `
+      <div class="part-block" data-key="${p.key}">
+        <div class="part-head">
+          <span class="pname">${esc(p.name)}</span>
+          <div class="seg">
+            <label><input type="radio" name="av-${p.key}" value="1"> متوفر</label>
+            <label><input type="radio" name="av-${p.key}" value="0" checked> غير متوفر</label>
+          </div>
+        </div>
+        <div class="part-fields">
+          <div>
+            <label class="f">السعر (ج.م) <span class="req">*</span></label>
+            <input type="number" min="0" step="1" data-f="price" placeholder="مثال: 25000">
+          </div>
+          <div>
+            <label class="f">الحالة</label>
+            <select data-f="condition"><option value="new">جديد</option><option value="used">مستعمل</option></select>
+          </div>
+          <div class="full">
+            <label class="f">تقييم الجودة والمواصفات</label>
+            <select data-f="rating">
+              <option value="0">تلقائي (حسب الحالة والضمان والموديل)</option>
+              <option value="5">5 / 5 — ممتاز (الأفضل مواصفات/ماركة)</option>
+              <option value="4">4 / 5 — جيد جداً</option>
+              <option value="3">3 / 5 — مقبول / بديل مناسب</option>
+              <option value="2">2 / 5 — متوسط / به تنازلات</option>
+              <option value="1">1 / 5 — ضعيف / به عيوب</option>
+            </select>
+          </div>
+          <div class="full">
+            <label class="f">الموديل / النوع</label>
+            <input type="text" data-f="model" placeholder="لو بديل أو محدد أكتر">
+          </div>
+          <div class="full">
+            <label class="f">الضمان</label>
+            <input type="text" data-f="warranty" placeholder="مثال: سنة وكيل">
+          </div>
+          <div class="full">
+            <label class="f">ملاحظات</label>
+            <textarea data-f="notes" rows="2" placeholder="اختياري"></textarea>
+          </div>
+          <div class="full">
+            <label class="f">لينك صفحة المنتج</label>
+            <input type="text" dir="ltr" data-f="link" placeholder="https://...">
+          </div>
+        </div>
+        <div class="na-notes">
+          <textarea data-f="naNotes" rows="1" placeholder="ملاحظة عن عدم التوفر (اختياري)"></textarea>
+          <input type="text" dir="ltr" data-f="naLink" placeholder="لينك (اختياري) https://..." style="margin-top:6px">
+        </div>
+      </div>`).join('');
+    $('partsList').addEventListener('change', e => {
+      if (e.target.type === 'radio'){
+        const block = e.target.closest('.part-block');
+        block.classList.toggle('on', e.target.value === '1');
+        if (e.target.value === '1') block.querySelector('[data-f=price]').focus();
+      }
+    });
+  }
+  function setPartForm(key, p){
+    const b = document.querySelector(`.part-block[data-key="${key}"]`);
+    const on = !!(p && p.available);
+    b.querySelector(`input[value="${on ? 1 : 0}"]`).checked = true;
+    b.classList.toggle('on', on);
+    b.querySelector('[data-f=price]').value = on && p.price !== null ? p.price : '';
+    b.querySelector('[data-f=condition]').value = p && p.condition === 'used' ? 'used' : 'new';
+    b.querySelector('[data-f=model]').value = p ? p.model : '';
+    b.querySelector('[data-f=warranty]').value = p ? p.warranty : '';
+    b.querySelector('[data-f=notes]').value = p ? p.notes : '';
+    b.querySelector('[data-f=naNotes]').value = p && !on ? p.notes : '';
+    b.querySelector('[data-f=link]').value = p && on ? (p.link || '') : '';
+    b.querySelector('[data-f=naLink]').value = p && !on ? (p.link || '') : '';
+    b.querySelector('[data-f=rating]').value = p && on && p.rating ? String(p.rating) : '0';
+  }
+  function resetForm(){
+    editingId = null;
+    $('storeForm').reset();
+    PARTS.forEach(p => setPartForm(p.key, null));
+    $('formTitle').textContent = '➕ إضافة محل جديد';
+    $('submitBtn').textContent = '💾 حفظ المحل';
+    $('cancelBtn').style.display = 'none';
+    $('editBanner').classList.remove('show');
+    $('formDetails').open = !(stores && stores.length);
+  }
+  function fillForm(store){
+    editingId = store.id;
+    $('formDetails').open = true;
+    $('sName').value = store.name;
+    $('sLoc').value = store.location;
+    $('sDisc').value = store.discount || '';
+    PARTS.forEach(p => setPartForm(p.key, store.parts[p.key]));
+    $('formTitle').textContent = '✏️ تعديل بيانات محل';
+    $('submitBtn').textContent = '💾 حفظ التعديلات';
+    $('cancelBtn').style.display = '';
+    $('editBanner').textContent = 'أنت بتعدل دلوقتي: ' + store.name;
+    $('editBanner').classList.add('show');
+    $('formCard').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  function onSubmit(e){
+    e.preventDefault();
+    const name = $('sName').value.trim();
+    if (!name){ toast('اسم المحل إلزامي', true); $('sName').focus(); return; }
+    const discRaw = $('sDisc').value.trim();
+    const discount = discRaw === '' ? 0 : Number(discRaw);
+    if (!isFinite(discount) || discount < 0){ toast('قيمة الخصم غير صحيحة', true); $('sDisc').focus(); return; }
+
+    const parts = {};
+    for (const p of PARTS){
+      const b = document.querySelector(`.part-block[data-key="${p.key}"]`);
+      const on = b.querySelector('input[value="1"]').checked;
+      const priceEl = b.querySelector('[data-f=price]');
+      const priceStr = priceEl.value.trim();
+      const price = Number(priceStr);
+      if (on && (priceStr === '' || !isFinite(price) || price < 0)){
+        toast('اكتب سعر صحيح لـ ' + p.name, true); priceEl.focus(); return;
+      }
+      parts[p.key] = {
+        available: on,
+        price: on ? price : null,
+        model: b.querySelector('[data-f=model]').value.trim(),
+        condition: b.querySelector('[data-f=condition]').value,
+        warranty: b.querySelector('[data-f=warranty]').value.trim(),
+        notes: (on ? b.querySelector('[data-f=notes]') : b.querySelector('[data-f=naNotes]')).value.trim(),
+        link: safeUrl((on ? b.querySelector('[data-f=link]') : b.querySelector('[data-f=naLink]')).value),
+        rating: on ? Number(b.querySelector('[data-f=rating]').value || 0) : 0
+      };
+    }
+    const data = {name, location:$('sLoc').value.trim(), discount, parts};
+    if (editingId){
+      const i = stores.findIndex(s => s.id === editingId);
+      if (i > -1) stores[i] = {...stores[i], ...data};
+      toast('تم حفظ التعديلات ✅');
+    } else {
+      stores.push({id:uid(), ...data});
+      toast('تم إضافة المحل ✅');
+    }
+    save(); resetForm(); renderAll();
+  }
+
+  // ---------- calculations ----------
+  function qualityInfo(x){
+    if (x.rating >= 1 && x.rating <= 5){
+      return {score: x.rating, manual: true, reason: 'تقييم يدوي'};
+    }
+    let q = x.condition === 'used' ? 2.0 : 3.5;
+    const reasons = [x.condition === 'used' ? 'مستعمل' : 'جديد'];
+    const w = (x.warranty || '').trim();
+    if (w && !/غير محدد/.test(w)){
+      if (/[3-9]\s*سن|5\s*سن|10\s*سن|وكيل/.test(w)){ q += 1.2; reasons.push('ضمان قوي'); }
+      else if (/سنة|عام/.test(w)){ q += 0.8; reasons.push('ضمان سنة'); }
+      else if (/شهر|شهور/.test(w)){ q += 0.3; reasons.push('ضمان شهور'); }
+      else { q += 0.5; reasons.push('بضمان'); }
+    } else {
+      reasons.push('بدون ضمان محدد');
+    }
+    const m = (x.model || '').trim();
+    const n = (x.notes || '').trim();
+    if (m.length >= 12 && !/غير مؤكد|غير محدد/.test(n)) q += 0.3;
+    if (/غير مؤكد/.test(n) && x.condition === 'used') q -= 0.2;
+    q = Math.max(1, Math.min(5, Math.round(q * 10) / 10));
+    return {score: q, manual: false, reason: reasons.join(' + ')};
+  }
+  function starsHtml(score){
+    const full = Math.round(score);
+    return '★'.repeat(full) + '☆'.repeat(5 - full);
+  }
+  function storeStats(s){
+    let count = 0, subtotal = 0, qSum = 0;
+    PARTS.forEach(p => {
+      const x = s.parts[p.key];
+      if (x.available){ count++; subtotal += x.price; qSum += qualityInfo(x).score; }
+    });
+    const discount = s.discount || 0;
+    const avgQuality = count ? Math.round((qSum / count) * 10) / 10 : 0;
+    return {count, subtotal, discount, net: Math.max(0, subtotal - discount), complete: count === PARTS.length, avgQuality};
+  }
+  function partAnalysis(key){
+    const avail = stores.map(s => ({store:s, x:s.parts[key]})).filter(o => o.x.available);
+    if (!avail.length) return {min:null, bestIds:new Set(), pinnedId:null, reason:''};
+    const min = Math.min(...avail.map(o => o.x.price));
+    const pinned = bestPicks[key] && avail.find(o => o.store.id === bestPicks[key]);
+    if (pinned){
+      return {min, bestIds: new Set([pinned.store.id]), pinnedId: pinned.store.id, reason: 'اختيارك المفضّل يدويًا ⭐'};
+    }
+    let maxScore = -1;
+    const scored = avail.map(o => {
+      const qi = qualityInfo(o.x);
+      const priceFactor = o.x.price > 0 ? (min / o.x.price) : 1;
+      const val = (qi.score / 5) * 0.55 + priceFactor * 0.45;
+      if (val > maxScore) maxScore = val;
+      return {id: o.store.id, val, qi, price: o.x.price};
+    });
+    const bestIds = new Set(scored.filter(s => Math.abs(s.val - maxScore) < 1e-6).map(s => s.id));
+    const top = scored.find(s => bestIds.has(s.id));
+    const reason = (top.price === min ? 'الأرخص + ' : 'أفضل قيمة: ') + top.qi.reason;
+    return {min, bestIds, pinnedId: null, reason};
+  }
+
+  // ---------- render ----------
+  function renderCell(x, storeId, partKey, an){
+    if (!x.available) return `<td class="cell na">غير متوفر${x.notes ? `<div class="notes" style="font-style:normal;text-align:right">${esc(x.notes)}</div>` : ''}${x.link ? `<div style="font-style:normal;text-align:right">${linkHtml(x.link, 'صفحة المنتج')}</div>` : ''}</td>`;
+    const isCheapest = an.min !== null && x.price === an.min;
+    const isBest = an.bestIds.has(storeId);
+    const isPinned = an.pinnedId === storeId;
+    const qi = qualityInfo(x);
+    let badgeTop = '';
+    if (isCheapest && isBest) badgeTop = '<span class="badge b-both">🏆 الأرخص والأفضل</span>';
+    else if (isCheapest) badgeTop = '<span class="badge b-best">🏷️ الأرخص</span>';
+    else if (isBest) badgeTop = '<span class="badge b-best-q">⭐ الأفضل</span>';
+    const condBadge = x.condition === 'used' ? '<span class="badge b-used">مستعمل</span>' : '<span class="badge b-new">جديد</span>';
+    const cls = ['cell', isCheapest ? 'cheapest' : '', isBest ? 'best-q' : ''].filter(Boolean).join(' ');
+    return `<td class="${cls}"><div class="cell-in">
+      <div class="price-row"><span class="price">${money(x.price)}</span>${badgeTop}</div>
+      ${x.model ? `<div class="model">${esc(x.model)}</div>` : ''}
+      <div>${condBadge}</div>
+      <div class="stars" title="${esc(qi.reason)}">${starsHtml(qi.score)} <span>(${qi.score}/5 ${qi.manual ? 'يدوي' : 'تلقائي'})</span></div>
+      ${x.warranty ? `<div class="meta">🛡️ الضمان: ${esc(x.warranty)}</div>` : ''}
+      ${x.notes ? `<div class="notes">${esc(x.notes)}</div>` : ''}
+      <div class="cell-foot">
+        ${linkHtml(x.link)}
+        <button type="button" class="pin-btn${isPinned ? ' pinned' : ''}" data-act="pin" data-key="${esc(partKey)}" data-id="${esc(storeId)}">${isPinned ? '✅ الأفضل المختار (إلغاء)' : '⭐ اعتمد كـ الأفضل'}</button>
+      </div>
+    </div></td>`;
+  }
+  function renderTable(){
+    const area = $('compareArea');
+    if (!stores.length){ area.innerHTML = '<div class="empty">لسه مفيش محلات مضافة. ضيف أول محل من الفورم فوق 👆</div>'; return; }
+    const stats = stores.map(storeStats);
+    const completeNets = stats.filter(s => s.complete).map(s => s.net);
+    const bestNet = completeNets.length ? Math.min(...completeNets) : null;
+
+    let h = '<div class="table-wrap"><table class="cmp"><thead><tr><th class="sticky">القطعة</th>';
+    stores.forEach(s => {
+      h += `<th class="store-h"><div class="sname">${esc(s.name)}</div>
+        ${s.location ? `<div class="sloc">📍 ${esc(s.location)}</div>` : ''}
+        <div class="sbtns">
+          <button class="btn btn-light btn-sm" data-act="edit" data-id="${esc(s.id)}">✏️ تعديل</button>
+          <button class="btn btn-danger btn-sm" data-act="del" data-id="${esc(s.id)}">🗑️ حذف</button>
+        </div></th>`;
+    });
+    h += '</tr></thead><tbody>';
+    PARTS.forEach(p => {
+      const an = partAnalysis(p.key);
+      h += `<tr><th class="sticky">${esc(p.name)}</th>`;
+      stores.forEach(s => { h += renderCell(s.parts[p.key], s.id, p.key, an); });
+      h += '</tr>';
+    });
+    h += '</tbody><tfoot>';
+    h += '<tr><th class="sticky">عدد القطع المتوفرة</th>' + stats.map(st => `<td><span dir="ltr">${st.count} / ${PARTS.length}</span>${st.complete ? ' ✅' : ''}</td>`).join('') + '</tr>';
+    const maxAvgQ = Math.max(...stats.filter(s => s.count > 0).map(s => s.avgQuality), 0);
+    h += '<tr><th class="sticky">متوسط الجودة</th>' + stats.map(st => {
+      const topQ = st.count > 0 && st.avgQuality === maxAvgQ;
+      return `<td>${st.count ? `<span dir="ltr">${st.avgQuality} / 5</span> ⭐${topQ ? ' <span class="badge b-best-q" style="margin-inline-start:6px">أعلى جودة</span>' : ''}` : '—'}</td>`;
+    }).join('') + '</tr>';
+    h += '<tr><th class="sticky">الإجمالي قبل الخصم</th>' + stats.map(st => `<td>${money(st.subtotal)}</td>`).join('') + '</tr>';
+    h += '<tr><th class="sticky">الخصم الإضافي</th>' + stats.map(st => `<td>${st.discount ? `<span class="disc">− ${money(st.discount)}</span>` : '<span class="muted">—</span>'}</td>`).join('') + '</tr>';
+    h += '<tr class="net"><th class="sticky">الإجمالي الصافي</th>' + stats.map(st => {
+      const best = st.complete && bestNet !== null && st.net === bestNet;
+      return `<td class="${best ? 'best-total' : ''}">${money(st.net)}${best ? ' <span class="badge b-best" style="margin-inline-start:6px">أقل إجمالي</span>' : ''}${!st.complete ? '<div class="meta">(تجميعة غير كاملة)</div>' : ''}</td>`;
+    }).join('') + '</tr>';
+    h += '</tfoot></table></div>';
+    h += '<p class="muted" style="margin:8px 0 0">🟩 أخضر = الأرخص سعراً | 🟨 ذهبي = الأفضل قيمة ومواصفات (جديد/ضمان/تقييم + سعر). تقدر تضغط "⭐ اعتمد كـ الأفضل" في أي خانة لتثبيت اختيارك بنفسك.</p>';
+    area.innerHTML = h;
+  }
+
+  function renderMix(){
+    const area = $('mixArea');
+    if (!stores.length){ area.innerHTML = '<div class="empty">ضيف محلات الأول عشان نحسب أفضل تجميعة.</div>'; return; }
+    let bestTotal = 0, cheapestTotal = 0, found = 0;
+    let rows = '';
+    PARTS.forEach(p => {
+      const an = partAnalysis(p.key);
+      if (an.min === null){
+        rows += `<tr><td><b>${esc(p.name)}</b></td><td colspan="5" class="muted">غير متوفرة في أي محل</td></tr>`;
+        return;
+      }
+      found++;
+      cheapestTotal += an.min;
+      const cheapWinners = stores.filter(s => s.parts[p.key].available && s.parts[p.key].price === an.min);
+      const bestWinners = stores.filter(s => s.parts[p.key].available && an.bestIds.has(s.id));
+      const winners = mixMode === 'cheapest' ? cheapWinners : bestWinners;
+      const picked = winners[0];
+      const px = picked.parts[p.key];
+      bestTotal += bestWinners[0].parts[p.key].price;
+      const diffFromCheap = px.price - an.min;
+      const models = [...new Set(winners.map(s => s.parts[p.key].model).filter(Boolean))];
+      const conds = [...new Set(winners.map(s => s.parts[p.key].condition))];
+      const qi = qualityInfo(px);
+      rows += `<tr>
+        <td><b>${esc(p.name)}</b></td>
+        <td>${models.length ? models.map(esc).join('<br>') : '<span class="muted">—</span>'}${px.warranty ? `<div class="meta">🛡️ ${esc(px.warranty)}</div>` : ''}</td>
+        <td>${conds.map(c => c === 'used' ? '<span class="badge b-used">مستعمل</span>' : '<span class="badge b-new">جديد</span>').join(' ')}<div class="stars">${qi.score}/5 ★</div></td>
+        <td class="p">${money(px.price)}${diffFromCheap > 0 ? `<div><span class="diff-tag">+${money(diffFromCheap)} عن الأرخص</span></div>` : `<div><span class="diff-tag same">الأرخص ✅</span></div>`}</td>
+        <td>${winners.map(s => esc(s.name) + (s.parts[p.key].link ? ' ' + linkHtml(s.parts[p.key].link, 'اللينك') : '')).join('<br>')}</td>
+        <td class="muted">${mixMode === 'cheapest' ? 'أقل سعر' : esc(an.reason)}</td>
+      </tr>`;
+    });
+    const activeTotal = mixMode === 'cheapest' ? cheapestTotal : bestTotal;
+    const stats = stores.map(s => ({s, st: storeStats(s)})).filter(o => o.st.complete);
+    let bestStore = null;
+    stats.forEach(o => { if (!bestStore || o.st.net < bestStore.st.net) bestStore = o; });
+
+    let h = `<div class="mode-bar">
+      <div class="mode-tabs">
+        <button type="button" class="mode-tab${mixMode === 'best' ? ' active' : ''}" data-mode="best">🏆 الأرخص والأفضل (الموصى به)</button>
+        <button type="button" class="mode-tab${mixMode === 'cheapest' ? ' active' : ''}" data-mode="cheapest">🏷️ الأرخص فقط (أقل سعر)</button>
+      </div>
+      <span class="muted">${mixMode === 'best' ? 'يوازن بين الجودة والضمان والحالة والسعر (أو اختيارك المثبّت)' : 'يختار أقل سعر فقط بغض النظر عن الحالة أو الضمان'}</span>
+    </div>`;
+    h += `<div class="mix-wrap"><table class="mix"><thead><tr><th>القطعة</th><th>الموديل والضمان</th><th>الحالة والتقييم</th><th>السعر</th><th>المحل المختار</th><th>سبب الاختيار</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    h += '<div class="mix-summary">';
+    h += `<div class="stat good"><div class="lbl">${mixMode === 'best' ? 'مجموع "الأرخص والأفضل"' : 'مجموع "الأرخص فقط"'} (${found} / ${PARTS.length} قطع)</div><div class="val">${money(activeTotal)}</div></div>`;
+    const otherTotal = mixMode === 'best' ? cheapestTotal : bestTotal;
+    const qualityCost = bestTotal - cheapestTotal;
+    h += `<div class="stat"><div class="lbl">${mixMode === 'best' ? 'مجموع "الأرخص فقط" للمقارنة' : 'مجموع "الأرخص والأفضل" للمقارنة'}</div><div class="val">${money(otherTotal)}</div><div class="lbl">${qualityCost > 0 ? `فرق الجودة/الضمان: +${money(qualityCost)}` : 'الاتنين نفس السعر ✅'}</div></div>`;
+    if (bestStore){
+      h += `<div class="stat"><div class="lbl">أرخص محل كامل: ${esc(bestStore.s.name)} (بعد الخصم)</div><div class="val">${money(bestStore.st.net)}</div></div>`;
+      if (found === PARTS.length){
+        const diff = bestStore.st.net - activeTotal;
+        if (diff > 0) h += `<div class="stat good"><div class="lbl">💰 التوفير مقارنة بأرخص محل كامل</div><div class="val">${money(diff)}</div></div>`;
+        else if (diff < 0) h += `<div class="stat bad"><div class="lbl">أغلى من الباكدج الكامل بـ</div><div class="val">${money(-diff)}</div><div class="lbl">الأوفر تشتري الباكدج كامل من ${esc(bestStore.s.name)} بسبب الخصم</div></div>`;
+        else h += `<div class="stat"><div class="lbl">التوفير</div><div class="val">0 ج.م</div><div class="lbl">نفس سعر أرخص محل كامل</div></div>`;
+      } else {
+        h += `<div class="stat"><div class="lbl">التوفير</div><div class="val">—</div><div class="lbl">مينفعش نقارن لأن التجميعة المختلطة ناقصها قطع</div></div>`;
+      }
+    } else {
+      h += `<div class="stat"><div class="lbl">التوفير مقارنة بأرخص محل كامل</div><div class="val">—</div><div class="lbl">مفيش محل عنده الـ 9 قطع كاملين</div></div>`;
+    }
+    h += '</div><p class="muted" style="margin:10px 0 0">ملحوظة: التجميعة المختلطة بتتحسب بأسعار القطع من غير الخصومات الإضافية، لأن الخصم غالباً بيكون على الباكدج الكامل من نفس المحل.</p>';
+    area.innerHTML = h;
+  }
+
+  function renderAll(){ renderTable(); renderMix(); }
+
+  // ---------- table & mix actions ----------
+  $('compareArea').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    const act = btn.dataset.act;
+    if (act === 'pin'){
+      const key = btn.dataset.key, id = btn.dataset.id;
+      if (bestPicks[key] === id){ delete bestPicks[key]; toast('تم إلغاء التثبيت — رجع للاختيار التلقائي'); }
+      else { bestPicks[key] = id; toast('تم اعتماد الاختيار كـ الأفضل ⭐'); }
+      save(); renderAll(); return;
+    }
+    const store = stores.find(s => s.id === btn.dataset.id);
+    if (!store) return;
+    if (act === 'edit') fillForm(store);
+    else if (act === 'del'){
+      if (confirm(`متأكد إنك عايز تحذف "${store.name}"؟\nالعملية دي مش هينفع ترجع فيها.`)){
+        stores = stores.filter(s => s.id !== store.id);
+        if (SEED_IDS.has(store.id) && !deletedSeeds.includes(store.id)) deletedSeeds.push(store.id);
+        Object.keys(bestPicks).forEach(k => { if (bestPicks[k] === store.id) delete bestPicks[k]; });
+        if (editingId === store.id) resetForm();
+        save(); renderAll(); toast('تم حذف المحل');
+      }
+    }
+  });
+  $('mixArea').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-mode]');
+    if (!btn) return;
+    mixMode = btn.dataset.mode === 'cheapest' ? 'cheapest' : 'best';
+    save(); renderMix();
+  });
+
+  // ---------- export / import ----------
+  $('exportBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({version:2, exportedAt:new Date().toISOString(), stores, bestPicks, mixMode}, null, 2)], {type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'pc-price-compare-' + new Date().toISOString().slice(0,10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast('تم تصدير البيانات ✅');
+  });
+  $('importBtn').addEventListener('click', () => $('importFile').click());
+  $('restoreBtn').addEventListener('click', () => {
+    if (confirm(`هل تريد استعادة المحلات المحفوظة في الملف (${SEED.length} محلات)؟\nسيتم استعادة أي محل محذوف وتحديث بيانات المحلات المحفوظة مسبقاً دون مسح المحلات الإضافية التي أضفتها.`)){
+      const custom = stores.filter(s => !SEED_IDS.has(s.id));
+      stores = [...normalizeStores(clone(SEED)), ...custom];
+      deletedSeeds = [];
+      save(); resetForm(); renderAll(); toast('تم استعادة المحلات المحفوظة ✅');
+    }
+  });
+  $('importFile').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try{
+        const imported = normalizeState(JSON.parse(reader.result));
+        if (confirm(`الملف فيه ${imported.stores.length} محل.\nهل تريد استبدال البيانات الحالية (${stores.length} محل) بالبيانات دي؟`)){
+          stores = imported.stores; bestPicks = imported.bestPicks; mixMode = imported.mixMode; deletedSeeds = imported.deletedSeeds;
+          save(); resetForm(); renderAll(); toast('تم استيراد البيانات ✅');
+        }
+      }catch(err){ toast('فشل الاستيراد: الملف غير صالح', true); }
+      e.target.value = '';
+    };
+    reader.readAsText(file);
+  });
+
+  // ---------- init ----------
+  const boot = loadLocal();
+  applyState(boot.state);
+  if (!boot.hasLocal){
+    readIdb().then(idbRaw => {
+      if (idbRaw && !localStorage.getItem(STORAGE_KEY)){
+        try{
+          applyState(mergeSeedsIfNeeded(normalizeState(idbRaw)));
+          saveLocalOnly();
+          renderAll();
+        }catch{}
+      }
+    });
+  }
+  buildPartsForm();
+  resetForm();
+  $('storeForm').addEventListener('submit', onSubmit);
+  $('cancelBtn').addEventListener('click', resetForm);
+  $('clearBtn').addEventListener('click', () => { if (editingId) resetForm(); else { $('storeForm').reset(); PARTS.forEach(p => setPartForm(p.key, null)); } });
+  $('syncBtn').addEventListener('click', () => syncWithServer(true));
+  window.addEventListener('storage', e => {
+    if (e.key === STORAGE_KEY && e.newValue){
+      const next = loadLocal();
+      applyState(next.state);
+      renderAll();
+    }
+  });
+  renderAll();
+  syncWithServer(false);
+})();
+</script>
+</body>
+</html>

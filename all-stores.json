@@ -1,0 +1,94 @@
+{
+  "version": 2,
+  "exportedAt": "2026-12-26T02:02:00.000Z",
+  "mixMode": "best",
+  "bestPicks": {},
+  "deletedSeeds": [],
+  "stores": [
+    {
+      "id": "seed-bustan",
+      "name": "المحل الأول (مول البستان)",
+      "location": "مول البستان",
+      "discount": 4500,
+      "parts": {
+        "gpu": {"available": true, "price": 75000, "model": "NVIDIA GeForce RTX 3090 24GB Founders Edition (FE)", "condition": "used", "warranty": "3 شهور استرجاع أو استبدال (محل)", "notes": "بالبوكس - كسر زيرو. غير مؤكد وجود أدابتر 12-pin الأصلي وجسر NVLink (في عرضه الأصلي كارتين بـ 150000 ج.م)", "link": "", "rating": 0},
+        "cpu": {"available": true, "price": 25000, "model": "AMD Ryzen 9 5950X (AM4)", "condition": "new", "warranty": "سنة", "notes": "غير مؤكد Box أم Tray وضمان وكيل أم محل", "link": "", "rating": 0},
+        "ram": {"available": true, "price": 33500, "model": "64GB (2x32GB) DDR4 3200MHz", "condition": "new", "warranty": "غير محدد", "notes": "الماركة والتوقيت (CL16 أم CL22) غير مؤكدين — المطلوب CL16 بمشتت مثل Kingston FURY Beast KF432C16BB2AK2/64 أو 3600 CL18", "link": "", "rating": 3},
+        "mb": {"available": true, "price": 11000, "model": "Gigabyte X570 AORUS PRO WIFI (AM4, ATX, x8/x8)", "condition": "used", "warranty": "3 شهور استرجاع أو استبدال (محل)", "notes": "غير مؤكد رقم Rev. ووجود أنتنة Wi-Fi ومشتتات/مسامير M.2 وحالة مروحة الشيبست", "link": "", "rating": 0},
+        "psu": {"available": true, "price": 10000, "model": "ASUS TUF-GAMING-1200G (1200W 80+ Gold, ATX 3.0 - النسخة العادية مش EVO)", "condition": "new", "warranty": "غير محدد", "notes": "جديد بعلبته. فيه 2x 16-pin + 3x 8-pin (كابل 16-to-2x8 + كابل 1-to-1) ووضع 0dB؛ مناسب لكارت 3090 FE واحد، ولو كارتين بالأدابتر الأصلي هيحتاج حل لمخرج الـ 8-pin الرابع", "link": "", "rating": 0},
+        "ssd": {"available": true, "price": 7800, "model": "Lexar NQ780 1TB NVMe M.2 Gen4", "condition": "new", "warranty": "غير محدد", "notes": "عمر افتراضي رسمي 600 TBW وضمان الشركة 5 سنين (QLC بدون DRAM)", "link": "", "rating": 0},
+        "case": {"available": true, "price": 8700, "model": "Antec Full Tower ARGB", "condition": "new", "warranty": "غير محدد", "notes": "الموديل الدقيق والمراوح المدمجة غير محددين", "link": "", "rating": 0},
+        "aio": {"available": true, "price": 5000, "model": "Liquid Cooler 360mm", "condition": "new", "warranty": "غير محدد", "notes": "الماركة والموديل الدقيق غير محددين", "link": "", "rating": 0},
+        "fans": {"available": true, "price": 2500, "model": "2x Kit RGB Fans (6 Fans)", "condition": "new", "warranty": "غير محدد", "notes": "الماركة والموديل وهل ARGB + PWM بكنترولر غير محددين", "link": "", "rating": 0}
+      }
+    },
+    {
+      "id": "sigma-computer",
+      "name": "Sigma Computer (سيجما)",
+      "location": "sigma-computer.com — 26-12-2026",
+      "discount": 0,
+      "parts": {
+        "gpu": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "cpu": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "ram": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "mb": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "psu": {"available": true, "price": 8888, "model": "بديل: FSP Hydro PTM PRO 1200W 80+ Platinum ATX 3.0 (HPT2-1200M Gen5)", "condition": "new", "warranty": "سنة (سيجما) — 5 سنين من الشركة", "notes": "أعلى كفاءة (Platinum) وفيه 1x 12VHPWR + 6x PCIe 8-pin (بيحل مشكلة الكارتين) وأرخص من البستان", "link": "https://www.sigma-computer.com/en/item?id=fsp-power-supply-hydro-ptm-pro-atx30pcie50-1200w-pci-e-gen-5-80-plus-platinum-full-modular-hpt2-1200m-gen5-7youbobmskwb", "rating": 5},
+        "ssd": {"available": true, "price": 7650, "model": "Lexar NQ780 1TB NVMe M.2 Gen4", "condition": "new", "warranty": "3 سنين (ضمان سيجما)", "notes": "نفس الموديل بالظبط — ميزة الضمان المحلي المباشر 3 سنين", "link": "https://www.sigma-computer.com/en/item?id=lexar-nq780-1tb-pcie-gen4-nvme-m2-2280-ssd-high-speed-internal-ssd-for-ps5-gamers-creators-wbw1o8esamal", "rating": 5},
+        "case": {"available": true, "price": 6999, "model": "Antec C8 ARGB Full Tower E-ATX", "condition": "new", "warranty": "سنة", "notes": "Full Tower ARGB من Antec، فيه مراوح 2x 160mm + 1x 140mm ARGB PWM", "link": "https://www.sigma-computer.com/en/item?id=antec-c8-argb-2x-tqr-160mm-1x-tq-140mm-argb-pwm-fans-included-full-tower-e-atx-pc-case-mufcpaam8pre", "rating": 5},
+        "aio": {"available": true, "price": 3049, "model": "Thermalright Aqua Elite 360 V3 ARGB (Black)", "condition": "new", "warranty": "3 سنين", "notes": "360mm متوافق مع AM4 + 3 مراوح PWM + ضمان 3 سنين", "link": "https://www.sigma-computer.com/en/item?id=thermalright-aqua-elite-360-black-v3-argb-liquid-cpu-cooler-high-performance-360mm-aio-with-3-tl-c12b-s-v2-pwm-fans-intel-lga1700-amd-am4-am5-compatible-6khpr7apmilt", "rating": 5},
+        "fans": {"available": true, "price": 2098, "model": "2x Ocypus Gamma F12 UNI Black ARGB 3-in-1 (6 مراوح)", "condition": "new", "warranty": "سنة", "notes": "1,049 للكيت — 120mm ARGB + 4-Pin PWM", "link": "https://www.sigma-computer.com/en/item?id=ocypus-gamma-f12-uni-black-argb-3-in-1-v81ty0quhxoi", "rating": 0}
+      }
+    },
+    {
+      "id": "amazon-eg",
+      "name": "Amazon Egypt (أمازون مصر)",
+      "location": "amazon.eg — 26-12-2026",
+      "discount": 0,
+      "parts": {
+        "gpu": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "cpu": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "ram": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "mb": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "psu": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "ssd": {"available": true, "price": 7225, "model": "Lexar NQ780 1TB PCIe Gen4 NVMe M.2", "condition": "new", "warranty": "إرجاع 15 يوم (أمازون) + ضمان الشركة 5 سنين", "notes": "نفس الموديل بالظبط — أرخص سعر بضمان وإرجاع واضح (البائع FLASH-TECH)", "link": "https://www.amazon.eg/dp/B0F25F243C?language=en_AE", "rating": 5},
+        "case": {"available": true, "price": 6103, "model": "بديل: Cougar MX600 RGB Full Tower Black (4x ARGB Fans)", "condition": "new", "warranty": "إرجاع 15 يوم (أمازون)", "notes": "أرخص كيسة Full Tower بتبريد ممتاز + 4 مراوح ARGB مدمجة (باقي 1 فقط — البائع I-Technology)", "link": "https://www.amazon.eg/dp/B0CNBP9NFC?language=en_AE", "rating": 5},
+        "aio": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "fans": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0}
+      }
+    },
+    {
+      "id": "elbadr-group",
+      "name": "ELBADR GROUP (البدر جروب)",
+      "location": "elbadrgroupeg.store — 26-12-2026",
+      "discount": 0,
+      "parts": {
+        "gpu": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "cpu": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "ram": {"available": true, "price": 27000, "model": "Kingston FURY Beast RGB 64GB (2x32GB) DDR4 3200MHz CL16 (KF432C16BB2AK2/64)", "condition": "new", "warranty": "ضمان عيوب الصناعة (البدر جروب)", "notes": "نفس الموديل المطلوب بالظبط وكيت موحد (2x32GB) أصلي — أرخص بـ 6,500 من البستان!", "link": "https://elbadrgroupeg.store/kingston-fury-beast-rgb-64gb-(2x32gb)-ddr4-3200", "rating": 5},
+        "mb": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "psu": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "ssd": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "case": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "aio": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "fans": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0}
+      }
+    },
+    {
+      "id": "pc-tech",
+      "name": "PC TECH (بي سي تك)",
+      "location": "مول البستان الدور 10 / فيسبوك (19-12-2026)",
+      "discount": 0,
+      "parts": {
+        "gpu": {"available": true, "price": 74999, "model": "NVIDIA GeForce RTX 3090 24GB Founders Edition (FE)", "condition": "used", "warranty": "ضمان محل (تواصل: 01090337056 / 01099986391)", "notes": "منشور فيسبوك يوم 19 ديسمبر 2026 (من 6 أيام) — متاح تقسيط ValU وأمان وبنوك", "link": "https://www.facebook.com/pctechegypt/posts/pfbid0QTtSk446fTfnrL59Fx6eDpZ3kTGHBwWRyUUpBW9oCqVhmjNufAi9iYdSNqRDCfgRl", "rating": 0},
+        "cpu": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "ram": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "mb": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "psu": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "ssd": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "case": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "aio": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0},
+        "fans": {"available": false, "price": null, "model": "", "condition": "new", "warranty": "", "notes": "", "link": "", "rating": 0}
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "tagme3a",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "مقارنة أسعار تجميعة الكمبيوتر - جاهز للنشر على Vercel مع حفظ دائم للبيانات",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test tests/storage.test.mjs"
+  }
+}

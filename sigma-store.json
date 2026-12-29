@@ -1,0 +1,94 @@
+{
+    "version":  1,
+    "stores":  [
+                   {
+                       "id":  "sigma-computer",
+                       "name":  "Sigma Computer (سيجما)",
+                       "location":  "sigma-computer.com — أسعار الموقع 26-12-2026",
+                       "discount":  0,
+                       "parts":  {
+                                     "gpu":  {
+                                                 "available":  false,
+                                                 "price":  null,
+                                                 "model":  "",
+                                                 "condition":  "new",
+                                                 "warranty":  "",
+                                                 "notes":  "RTX 3090 (كل النسخ بما فيها FE) Out of Stock في سيجما. أقرب بدائل متوفرة: RX 7900 XT 20GB بـ 45,000 / Palit RTX 5070 Ti 16GB بـ 73,000 / RTX 5080 16GB من 103,000 ج.م",
+                                                 "link":  "https://www.sigma-computer.com/en/search?q=RTX%203090"
+                                             },
+                                     "cpu":  {
+                                                 "available":  false,
+                                                 "price":  null,
+                                                 "model":  "",
+                                                 "condition":  "new",
+                                                 "warranty":  "",
+                                                 "notes":  "Ryzen 9 5950X Out of Stock (آخر سعر على الموقع 18,899). مفيش أي Ryzen 9 لسوكيت AM4 متوفر — المتوفر AM4 بس Ryzen 5 5500 بـ 5,250",
+                                                 "link":  "https://www.sigma-computer.com/en/item?id=cpu-amd-ryzen-9-5950x-16-core-32-thread-desktop-processors-moqguiwonagl"
+                                             },
+                                     "ram":  {
+                                                 "available":  true,
+                                                 "price":  31000,
+                                                 "model":  "بديل: 2x PATRIOT VIPER Steel 32GB DDR4 3200MHz CL16 (PVS432G320C6)",
+                                                 "condition":  "new",
+                                                 "warranty":  "سنة",
+                                                 "notes":  "Kingston FURY Beast 64GB وكل كيتات 64GB DDR4 (2x32) Out of Stock. السعر لقطعتين منفصلتين (15,500 للقطعة) مش كيت متطابق. Timing 16-20-20-40 / 1.35V",
+                                                 "link":  "https://www.sigma-computer.com/en/item?id=patriot-viper-steel-32gb-ddr4-3200hz-cl16-m3pgetgiydpz"
+                                             },
+                                     "mb":  {
+                                                "available":  false,
+                                                "price":  null,
+                                                "model":  "",
+                                                "condition":  "new",
+                                                "warranty":  "",
+                                                "notes":  "X570 AORUS PRO WIFI وكل بوردات X570 Out of Stock. مفيش بوردة AM4 متوفرة بنفس المواصفات (x8/x8 + Wi-Fi + X570) — المتوفر B550/A520 أقل منها",
+                                                "link":  "https://www.sigma-computer.com/en/item?id=gigabyte-motherboard-amd-x570-aorus-pro-wifi-nppa1b4eyhxw"
+                                            },
+                                     "psu":  {
+                                                 "available":  true,
+                                                 "price":  8888,
+                                                 "model":  "بديل: FSP Hydro PTM PRO 1200W 80+ Platinum ATX 3.0 (HPT2-1200M Gen5)",
+                                                 "condition":  "new",
+                                                 "warranty":  "سنة (سيجما) — 5 سنين من الشركة",
+                                                 "notes":  "ASUS TUF Gaming 1200W Gold Out of Stock حالياً (كان بـ 8,999). البديل Full Modular فيه 1x 12VHPWR + 6x PCIe 8-pin. بديل تاني: XPG Core Reactor II VE 1200W Gold بـ 9,500",
+                                                 "link":  "https://www.sigma-computer.com/en/item?id=fsp-power-supply-hydro-ptm-pro-atx30pcie50-1200w-pci-e-gen-5-80-plus-platinum-full-modular-hpt2-1200m-gen5-7youbobmskwb"
+                                             },
+                                     "ssd":  {
+                                                 "available":  true,
+                                                 "price":  7650,
+                                                 "model":  "Lexar NQ780 1TB NVMe M.2 Gen4",
+                                                 "condition":  "new",
+                                                 "warranty":  "3 سنين",
+                                                 "notes":  "نفس الموديل بالظبط",
+                                                 "link":  "https://www.sigma-computer.com/en/item?id=lexar-nq780-1tb-pcie-gen4-nvme-m2-2280-ssd-high-speed-internal-ssd-for-ps5-gamers-creators-wbw1o8esamal"
+                                             },
+                                     "case":  {
+                                                  "available":  true,
+                                                  "price":  6999,
+                                                  "model":  "Antec C8 ARGB Full Tower E-ATX",
+                                                  "condition":  "new",
+                                                  "warranty":  "سنة",
+                                                  "notes":  "Full Tower ARGB من Antec، فيه مراوح 2x 160mm + 1x 140mm ARGB PWM (السعر قبل الخصم 7,099)",
+                                                  "link":  "https://www.sigma-computer.com/en/item?id=antec-c8-argb-2x-tqr-160mm-1x-tq-140mm-argb-pwm-fans-included-full-tower-e-atx-pc-case-mufcpaam8pre"
+                                              },
+                                     "aio":  {
+                                                 "available":  true,
+                                                 "price":  3049,
+                                                 "model":  "Thermalright Aqua Elite 360 V3 ARGB (Black)",
+                                                 "condition":  "new",
+                                                 "warranty":  "3 سنين",
+                                                 "notes":  "360mm متوافق مع AM4. بدائل: XPG Levante II 360 ARGB بـ 3,900 / ASUS Prime LC 360 ARGB بـ 5,499",
+                                                 "link":  "https://www.sigma-computer.com/en/item?id=thermalright-aqua-elite-360-black-v3-argb-liquid-cpu-cooler-high-performance-360mm-aio-with-3-tl-c12b-s-v2-pwm-fans-intel-lga1700-amd-am4-am5-compatible-6khpr7apmilt"
+                                             },
+                                     "fans":  {
+                                                  "available":  true,
+                                                  "price":  2098,
+                                                  "model":  "2x Ocypus Gamma F12 UNI Black ARGB 3-in-1 (6 مراوح)",
+                                                  "condition":  "new",
+                                                  "warranty":  "سنة",
+                                                  "notes":  "1,049 للكيت. 120mm ARGB + 4-Pin PWM. بديل أعلى: APNX FP1-R Kit 3 Fans + HUB بـ 1,599 للكيت",
+                                                  "link":  "https://www.sigma-computer.com/en/item?id=ocypus-gamma-f12-uni-black-argb-3-in-1-v81ty0quhxoi"
+                                              }
+                                 }
+                   }
+               ]
+}
